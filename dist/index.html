@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="臨床技能中心教具目錄、課程安排與借還管理">
+  <title>臨床技能中心｜教具借閱系統</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="inventory.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主內容</a>
+  <div class="shell">
+    <aside>
+      <div class="brand"><span aria-hidden="true">✚</span><div>臨床技能中心<small>教具借閱系統</small></div></div>
+      <nav aria-label="主要導覽">
+        <button data-page="catalog"><span>▦</span>教具目錄</button>
+        <button data-page="loans"><span>▤</span>借用紀錄</button>
+        <button data-page="courses"><span>▣</span>教學安排</button>
+        <button data-page="videos"><span aria-hidden="true">▶</span>教學影片</button>
+        <button data-page="manage"><span>⚙</span>中心管理</button>
+      </nav>
+      <div class="local-note"><strong>瀏覽器工作台</strong><br>紀錄儲存在此瀏覽器</div>
+    </aside>
+    <main id="main">
+      <header class="top"><span>臨床技能中心 <span class="muted">／</span> <strong id="breadcrumb"></strong></span><time id="today"></time></header>
+      <div id="view"></div>
+      <div id="notice" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+  <dialog id="editor" aria-labelledby="dialog-title">
+    <form id="form">
+      <header class="dialog-head"><h2 id="dialog-title"></h2><button type="button" data-action="close" class="icon" aria-label="關閉">×</button></header>
+      <div id="fields"></div>
+      <p class="error" id="form-error" role="alert"></p>
+      <footer><button type="button" data-action="close" class="secondary">取消</button><button type="submit" class="primary" id="save">儲存</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>
